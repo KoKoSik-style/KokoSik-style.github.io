@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyFit — Фитнес Клуб</title>
+    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="../kursach/style.css">
+    <style>
+        :root {
+            --primary: #6EB8E0;
+            --bg: #FFFFFF;
+            --text: #000000;
+            --accent: #0084FF;
+            --light-accent: #87CEFA;
+            --card-bg: #F9F9F9;
+            --header-bg: #FFFFFF;
+        }
+
+        [data-theme="dark"] {
+            --primary: #6EB8E0;
+            --bg: #272727;
+            --text: #FFFFFF;
+            --accent: #6EB8E0;
+            --light-accent: #3F3F3F;
+            --card-bg: #3F3F3F;
+            --header-bg: #272727;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--header-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            z-index: 1002;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1002;
+        }
+
+        .theme-toggle {
+            background: var(--light-accent);
+            border: none;
+            color: var(--text);
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* Burger Menu Styles */
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .burger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin:auto;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .trainer-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            background: #eee;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* Mobile/Tablet Queries */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: var(--header-bg);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: right 0.4s ease;
+                z-index: 1001;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .burger.open span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .burger.open span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .burger.open span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                padding: 1rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            margin-top: 50px;
+        }
+
+        .bank-card {
+            width: 340px;
+            height: 210px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, #4a90e2 100%);
+            color: #fff;
+            padding: 20px 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+            position: relative;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        .bank-card::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 30px;
+            background: rgba(255, 255, 255, .2);
+            border-radius: 4px;
+        }
+
+        .bank-card .chip {
+            width: 48px;
+            height: 36px;
+            background: #d9d9d9;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+
+        .bank-card .number {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .bank-card .card-holder,
+        .bank-card .expiry {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            opacity: .85;
+        }
+
+        .bank-card .flex {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ==== Модальное окно подтверждения ==== */
+        .payment-confirmation {
+            width: 340px;
+            padding: 24px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            color: var(--text);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .1);
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+            /* скрыто по умолчанию */
+        }
+
+        .payment-confirmation.active {
+            display: block;
+        }
+
+        .payment-confirmation .icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .payment-confirmation .msg {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* ==== Кнопка оплаты ==== */
+        .pay-btn {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background .2s;
+        }
+
+        .pay-btn:hover {
+            background: var(--accent);
+        }
+        .card-block {
+            width: 150px; 
+            margin: 10px; 
+            padding: 10px; 
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+    <header>
+        <nav>
+            <a href="index.html" class="logo" onclick="showPage('home'); return false;">SKYFIT</a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="#">Прайс-лист</a></li>
+                <li><a href="treners.html">Тренеры</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="svazi.html">Обратная связь</a></li>
+                <li><a href="login.html">Вход</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <button class="burger" id="burgerMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <section id="prices" class="active">
+        <h2 style="text-align:center">Оплата Услуги</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Базовый</h3>
+                <div class="price">1 900 ₽</div>
+                <p>Доступ в зал с 7:00 до 16:00</p>
+            </div>
+        </div>
+    </section>
+    <section id="feedback" class="active">
+        <div class="form-container">
+            <h2>Заполните Данные</h2>
+            <form
+                onsubmit="event.preventDefault(); document.getElementById('successMsg').style.display='block'; this.reset();">
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" placeholder="Введите имя" required />
+                </div>
+                <div class="form-group">
+                    <label>Фамилия</label>
+                    <input type="text" placeholder="Введите Фамилию" required />
+                </div>
+                <div class="form-group">
+                    <label>отчество</label>
+                    <input type="text" placeholder="Введите отчество" required />
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="example@mail.ru" required />
+                </div>
+                 <div class="form-group">
+                    <label>Номер банковской карты</label>
+                    <input type="email" placeholder="Номер карты" required />
+                </div>
+                 <div class="card-block">
+                Номер карты: <input type="text" id="cardNumber" name="cardNumber">
+                </div>
+                <div class="card-block">
+                 Срок действия: <input type="text" id="expirationDate" name="expirationDate">
+                </div>
+
+<button type="submit" class="btn" style="width:100%">
+  Отправить
+</button>
+<footer>
+ <p> 2026 SKYFIT. Все права защищены. Минимализм и сила.</p>
+ </footer>
+</body>
+
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyFit — Фитнес Клуб</title>
+    <script src="app.js" defer></script>
+    <style>
+        :root {
+            --primary: #6EB8E0;
+            --bg: #FFFFFF;
+            --text: #000000;
+            --accent: #0084FF;
+            --light-accent: #87CEFA;
+            --card-bg: #F9F9F9;
+            --header-bg: #FFFFFF;
+        }
+
+        [data-theme="dark"] {
+            --primary: #6EB8E0;
+            --bg: #272727;
+            --text: #FFFFFF;
+            --accent: #6EB8E0;
+            --light-accent: #3F3F3F;
+            --card-bg: #3F3F3F;
+            --header-bg: #272727;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--header-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            z-index: 1002;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1002;
+        }
+
+        .theme-toggle {
+            background: var(--light-accent);
+            border: none;
+            color: var(--text);
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* Burger Menu Styles */
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .burger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero {
+            filter: brightness(70%);
+            background-size: cover;
+            background-position: center;
+            background-image: url(../kursach/imagees/фитнесс.jpg);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .trainer-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            background: #eee;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* Мобильный и Планшетный */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: var(--header-bg);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: right 0.4s ease;
+                z-index: 1001;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .burger.open span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .burger.open span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .burger.open span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                padding: 1rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            margin-top: 50px;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+    <header>
+        <nav>
+            <a href="index.html" class="logo" onclick="showPage('home'); return false;">SKYFIT</a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#">Главная</a></li>
+                <li><a href="price.html">Прайс-лист</a></li>
+                <li><a href="treners.html">Тренеры</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="svazi.html">Обратная связь</a></li>
+                <li><a href="login.html">Вход</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <button class="burger" id="burgerMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Главная -->
+    <section id="home" class="active">
+        <div class="hero">
+            <h1>Достигай максимума со SkyFit</h1>
+            <p>
+                Премиальное оборудование, профессиональные тренеры и атмосфера успеха.
+            </p>
+            <a class="btn" onclick="showPage('prices')">Начать тренировки</a>
+        </div>
+    </section>
+    <section id="trainers" class="active">
+        <h2 style="text-align:center">Команда профессионалов</h2>
+        <div class="grid">
+            <div class="card trainer-card">
+                <img src="../kursach/imagees/images.jpeg" alt="Trainer" />
+                <h3>Александр Волков</h3>
+                <p>Силовой тренинг и кроссфит</p>
+            </div>
+            <div class="card trainer-card">
+                <img src="../kursach/imagees/qjuf.jpeg" alt="Trainer" />
+                <h3>Елена Смирнова</h3>
+                <p>Йога и пилатес</p>
+            </div>
+            <div class="card trainer-card">
+                <img src="../kursach/imagees/кардио.jpeg" alt="Trainer" />
+                <h3>Максим Соколов</h3>
+                <p>Кардио и снижение веса</p>
+            </div>
+        </div>
+    </section>
+    <section id="prices" class="active">
+        <h2 style="text-align:center">Наши тарифы</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Базовый</h3>
+                <div class="price">1 900 ₽</div>
+                <p>Доступ в зал с 7:00 до 16:00</p>
+                <a class="btn">Выбрать</a>
+            </div>
+            <div class="card">
+                <h3>Стандарт</h3>
+                <div class="price">3 500 ₽</div>
+                <p>Безлимитный доступ 24/7</p>
+                <a class="btn">Выбрать</a>
+            </div>
+            <div class="card">
+                <h3>VIP</h3>
+                <div class="price">10 000 ₽</div>
+                <p>Безлимит + 5 занятий с тренером</p>
+                <a class="btn">Выбрать</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SKYFIT. Все права защищены. Минимализм и сила.</p>
+    </footer>
+</body>
+
+</html>
